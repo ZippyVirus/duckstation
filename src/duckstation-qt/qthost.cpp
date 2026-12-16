@@ -3710,8 +3710,15 @@ int main(int argc, char* argv[])
     g_main_window->refreshGameList(false);
 
   // Don't bother showing the window in no-gui mode.
+  // MCP fork: start minimized to the taskbar so automated instances don't take focus; [Main] StartMinimized = false
+  // restores the normal behaviour.
   if (!s_state.nogui_mode)
-    QtUtils::ShowOrRaiseWindow(g_main_window, nullptr, true);
+  {
+    if (Core::GetBaseBoolSettingValue("Main", "StartMinimized", true))
+      g_main_window->showMinimized();
+    else
+      QtUtils::ShowOrRaiseWindow(g_main_window, nullptr, true);
+  }
 
   // Initialize big picture mode if requested.
   if (s_state.start_fullscreen_ui || Core::GetBaseBoolSettingValue("Main", "StartFullscreenUI", false))
