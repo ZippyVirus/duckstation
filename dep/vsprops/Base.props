@@ -26,6 +26,8 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <LanguageStandard>stdcpp23</LanguageStandard>
+      <!-- VS 18 passes stdcpp23 as /std:c++23, which the bundled clang-cl ignores; it accepts /std:c++latest. -->
+      <LanguageStandard Condition="$(Configuration.Contains(Clang))">stdcpplatest</LanguageStandard>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
       <ConformanceMode>true</ConformanceMode>
       <PreprocessorDefinitions>_HAS_EXCEPTIONS=0;_CRT_NONSTDC_NO_DEPRECATE;_CRT_SECURE_NO_WARNINGS;WIN32;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -36,7 +38,7 @@
       <!-- Force ThinLTO for Release builds, MSVC doesn't seem to do it otherwise. -->
       <AdditionalOptions Condition="$(Configuration.Contains(Clang)) And $(Configuration.Contains(ReleaseLTCG))"> -flto=thin %(AdditionalOptions)</AdditionalOptions>
       <DisableSpecificWarnings Condition="!$(Configuration.Contains(Clang))">4324;%(DisableSpecificWarnings)</DisableSpecificWarnings>
-      <AdditionalOptions Condition="$(Configuration.Contains(Clang))">%(AdditionalOptions) /ZH:SHA_256 -Wno-invalid-offsetof -Wstrict-aliasing /clang:-std=c++23</AdditionalOptions>
+      <AdditionalOptions Condition="$(Configuration.Contains(Clang))">%(AdditionalOptions) /ZH:SHA_256 -Wno-invalid-offsetof -Wstrict-aliasing</AdditionalOptions>
       <AdditionalOptions Condition="$(Configuration.Contains(Clang)) And !$(Configuration.Contains(Debug))">%(AdditionalOptions) -fstrict-aliasing</AdditionalOptions>
       <ExceptionHandling>false</ExceptionHandling>
       <RuntimeTypeInfo>false</RuntimeTypeInfo>
