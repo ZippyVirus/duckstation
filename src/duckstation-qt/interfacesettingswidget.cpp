@@ -122,7 +122,7 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* dialog, QWidget
             &InterfaceSettingsWidget::updateDisableStyleSheetsEnabled);
     updateDisableStyleSheetsEnabled();
 
-    SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.autoUpdateEnabled, "AutoUpdater", "CheckAtStartup", true);
+    SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.autoUpdateEnabled, "AutoUpdater", "CheckAtStartup", false);
     for (const auto& [name, desc] : AutoUpdaterDialog::getChannelList())
       m_ui.autoUpdateTag->addItem(desc, name);
     SettingWidgetBinder::BindWidgetToStringSetting(sif, m_ui.autoUpdateTag, "AutoUpdater", "UpdateTag",

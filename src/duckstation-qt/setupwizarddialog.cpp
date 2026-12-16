@@ -201,7 +201,7 @@ void SetupWizardDialog::setupLanguagePage(bool initial)
   if (initial)
   {
     SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.autoUpdateEnabled, "AutoUpdater", "CheckAtStartup",
-                                                 true);
+                                                 false);
   }
 }
 

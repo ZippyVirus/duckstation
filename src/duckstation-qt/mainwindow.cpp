@@ -3090,10 +3090,8 @@ void MainWindow::resizeEvent(QResizeEvent* event)
 
 void MainWindow::startupUpdateCheck()
 {
-  if (!Core::GetBaseBoolSettingValue("AutoUpdater", "CheckAtStartup", true))
-    return;
-
-  checkForUpdates(false, false);
+  // MCP fork: the updater compares against stock upstream releases, so it always reports an update and installing it
+  // replaces this build with one that has no MCP server. Never check at startup; Help > Check for Updates still works.
 }
 
 void MainWindow::updateDebugMenuVisibility()
